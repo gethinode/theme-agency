@@ -115,6 +115,9 @@
       "tar": "^8.0.2"
     },
     "cross-spawn@6": "^6.0.8",
-    "cross-spawn@7": "^7.1.1"
+    "cross-spawn@7": "^7.1.1",
+    "netlify-plugin-hugo-cache-resources": {
+      "glob": "^14.0.6"
+    }
   }
 }
