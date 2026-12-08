@@ -2,6 +2,9 @@
     label = "English"
     contentDir = "content"
     weight = 1
+    # Shared-host headers are root files and must have a single language owner.
+    [en.outputs]
+        home = ["HTML", "RSS", "REDIR", "netlify", "server"]
     [en.params.head]
         tagline = "A versatile business theme"
     # [en.params.footer]

@@ -73,5 +73,9 @@
                 color: $gray-400 if($enable-important-utilities, !important, null);
             }
         }
+
+        // Aligned subtitle and highlight bands are siblings of the stretched title link.
+        // Keep their hover/focus color in step with Agency's card override above.
+        @include aligned-card-link-color("card-body-link", $gray-400, ".card-align-rows.card-zoom");
       }
 }
