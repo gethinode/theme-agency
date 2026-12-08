@@ -1,5 +1,5 @@
-// Copy of Hinode's config/postcss.config.js (v3.51.0). Keep it in step with the Hinode version in
-// go.mod. The only local change is the `mergeLonghand` option of cssnano, explained below.
+// Copy of Hinode's config/postcss.config.js (v3.55.6). Keep it in step with the Hinode version in
+// go.mod. Keep `mergeLonghand: false` to preserve the dropdown caret through Hugo's final minifier.
 const purgeImport = require('@fullhuman/postcss-purgecss')
 const purgeCSSPlugin = purgeImport.purgeCSSPlugin || purgeImport.default || purgeImport
 const purgecss = purgeCSSPlugin({
@@ -15,6 +15,10 @@ const purgecss = purgeCSSPlugin({
     'data-bs-theme-animate',
     'data-transparent',
     'role',
+    // Bootstrap form checks and mod-blocks display headings rely on these
+    // attributes, which Hugo's build stats do not record.
+    'type',
+    'class',
     // Command component (components/_command.scss): prompt text rendered via
     // `content: attr(data-prompt)` / `attr(data-continuation-prompt)` — the
     // attributes only ever appear as CSS attribute selectors, never as
@@ -27,8 +31,8 @@ const purgecss = purgeCSSPlugin({
     // Every entry below is a class PurgeCSS cannot see in hugo_stats.json because it is
     // added by JavaScript at runtime (or by a third-party library). Classes that Hugo DOES
     // emit into the markup — and therefore into hugo_stats.json — are intentionally NOT
-    // listed: purge now always runs against complete, current stats (production
-    // post-process; dev does not purge), so they survive on their own. In particular the
+    // listed: the production stylesheet defers purging until the build stats are
+    // complete, so they survive on their own. In particular the
     // former `/^d-(sm|md|lg|xl|xxl)-table-cell$/` entry is gone — render-table.html emits
     // the configured breakpoint's class into the markup, so it reaches the stats naturally.
     standard: [
